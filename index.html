@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mariscos El Yori, Phoenix (concept)</title>
+<meta name="description" content="Mexican seafood at 2730 W Van Buren St, Phoenix. Aguachiles, shrimp tacos, cahuamanta and molcajetes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a1fe0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@800;900&family=Gabarito:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/verde.webp">
+<style>
+:root{--ink:#160a45;--fg:var(--ink);--on:#fff;--bg:#5a1fe0;--show:"Sansita Swashed",Georgia,serif;--pad:clamp(20px,5vw,88px);--head:76px}
+body.white{--fg:#fff;--on:var(--ink)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{font:500 19px/1.5 "Gabarito",system-ui,sans-serif;color:var(--fg);background:var(--bg);transition:color .5s,background-color .9s;overflow-x:clip}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fg);outline-offset:4px;border-radius:8px}
+h1,h2,h3{font-family:var(--show);font-weight:900;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(46px,7.4vw,124px);line-height:.96}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border-radius:99px;border:0;background:var(--fg);color:var(--on);font-weight:700;text-decoration:none;transition:transform .2s,background-color .5s,color .5s}
+.btn:hover{transform:translateY(-3px)}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:30;background:#fff;color:var(--ink);padding:8px 16px}
+
+header{position:fixed;inset:0 0 auto;height:var(--head);z-index:20;display:flex;align-items:center;gap:30px;padding:0 var(--pad)}
+.logo{font:400 28px/1 var(--show);text-decoration:none;margin-right:auto;opacity:0;transform:translateY(-8px);transition:.3s;pointer-events:none}
+.past .logo{opacity:1;transform:none;pointer-events:auto}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:700;padding:8px 0;border-bottom:3px solid transparent}header nav a:hover,header nav a.on{border-color:currentColor}
+.lang{display:flex;border:2px solid var(--fg);border-radius:99px;overflow:hidden;transition:border-color .5s}
+.lang button{border:0;background:none;padding:7px 13px;font-weight:700;line-height:1.3;min-width:46px}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--on)}
+
+header{transition:background-color .35s,color .35s}.past header{background:var(--fg);color:var(--on)}.past header :focus-visible{outline-color:var(--on)}.past .lang{border-color:var(--on)}.past .lang button[aria-pressed=true]{background:var(--on);color:var(--fg)}
+
+.hero{position:relative;height:100svh;min-height:640px;padding:calc(var(--head) + 1vh) var(--pad) 34px;overflow:clip;display:flex;flex-direction:column}
+h1{font-size:min(11.5vw,31vh);line-height:.86;white-space:nowrap;text-align:center;margin:0 -2vw}
+.stage{position:absolute;left:50%;bottom:-13svh;width:min(82svh,50vw);aspect-ratio:1;translate:-50% 0;z-index:2}
+.stage .d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 34px rgba(18,4,50,.42));opacity:0;visibility:hidden;transform:translate(70%,30%) rotate(50deg) scale(.7);transition:transform .7s cubic-bezier(.6,0,.9,.4),opacity .25s .4s,visibility 0s .7s}
+.stage .d.wait{transform:translate(-70%,30%) rotate(-50deg) scale(.7);transition:none}
+.stage .d.on{opacity:1;visibility:visible;transform:none;transition:transform 1s cubic-bezier(.16,1.18,.36,1) .1s,opacity .2s .1s}
+.side{position:absolute;bottom:38px;z-index:3;width:min(24vw,360px)}.side.l{left:var(--pad)}.side.r{right:var(--pad)}
+.tag{font-size:clamp(19px,1.6vw,25px);line-height:1.35;margin:0 0 22px;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.now{font-weight:700;display:flex;align-items:center;gap:10px;margin-top:18px}.now::before{content:"";width:13px;height:13px;border-radius:50%;background:currentColor}.now.shut::before{background:none;border:3px solid}
+.cap h2{font-size:clamp(28px,2.7vw,44px);line-height:1.02}.cap p{margin-top:8px;min-height:2.8em;line-height:1.4}
+.tabs{--b:clamp(58px,5.7vw,88px);display:grid;grid-template-columns:repeat(4,var(--b));justify-content:space-between;gap:4px;margin:10px -8px 0}
+.tabs button{border:0;background:none;padding:0;width:var(--b);height:var(--b);border-radius:50%;position:relative;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.tabs button::before{content:"";position:absolute;inset:1px;border-radius:50%;background:var(--fg);opacity:0;transform:scale(.7);transition:.3s}
+.tabs img{width:92%;margin:4%;display:block;position:relative}
+.tabs button:hover{transform:translateY(-6px)}.tabs button[aria-pressed=true]::before{opacity:.28;transform:none}
+.bit{position:absolute;width:var(--w);left:var(--x);top:var(--y);z-index:2;filter:drop-shadow(0 16px 12px rgba(18,4,50,.32));pointer-events:none;will-change:transform}
+.layers{height:380vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:clip;display:grid;place-items:center}
+.layers .ttl{position:absolute;left:var(--pad);top:calc(var(--head) + 3vh);max-width:min(40%,620px);z-index:4}
+.layers .ttl h2{font-size:clamp(42px,6.2vw,108px)}
+.layers .ttl p{margin-top:18px;max-width:23em;font-size:clamp(18px,1.4vw,22px)}
+.stack{position:relative;width:min(60vw,72svh);aspect-ratio:1;margin:9vh 0 0 15vw}
+.ly{position:absolute;inset:0;will-change:transform}
+.ly img{width:100%;display:block;filter:drop-shadow(0 14px 12px rgba(18,4,50,.3))}
+.ly span{position:absolute;top:50%;left:96%;white-space:nowrap;display:flex;align-items:center;gap:12px;font:900 clamp(20px,2vw,32px)/1 var(--show);opacity:0;transform:translateX(24px);transition:.4s cubic-bezier(.2,.9,.3,1)}
+.ly span::before{content:"";width:clamp(16px,4vw,70px);height:3px;border-radius:9px;background:currentColor}
+.open .ly span{opacity:1;transform:none;transition-delay:calc(var(--i)*55ms)}
+
+.grp{padding:15vh var(--pad) 9vh;min-height:100svh}
+.grp h2{font-size:clamp(56px,11vw,190px);line-height:.86}
+.grid{list-style:none;padding:0;margin:5vh 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7vh 3vw}
+.dish{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-content:start}
+.dish:nth-child(1),.dish:nth-child(2),.four .dish{grid-column:span 3}
+.dish img{grid-column:1/-1;width:min(100%,56vh);height:auto;aspect-ratio:1;margin:-3% auto -2%;display:block;filter:drop-shadow(0 30px 24px rgba(18,4,50,.36));transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.dish:nth-child(n+3) img{width:min(100%,44vh)}.four .dish img{width:min(100%,52vh)}
+.dish:hover img{transform:rotate(-7deg) scale(1.04)}
+.dish h3{font-size:clamp(25px,2.4vw,40px);line-height:1.04}.dish p{grid-column:1;font-size:18px;line-height:1.4;max-width:30em}
+.step{grid-column:2;grid-row:2/4;align-self:start;display:flex;align-items:center;border-radius:99px;background:var(--fg);color:var(--on);font-weight:800;transition:background-color .5s,color .5s}
+.step button{border:0;background:none;min-width:48px;height:48px;font-size:26px;line-height:1;border-radius:99px;padding:0}.step .add{font-size:18px;padding:0 22px}
+.step output{min-width:20px;text-align:center;font-size:20px}.step:not(.has) .less,.step:not(.has) .more,.step:not(.has) output,.step.has .add{display:none}
+.step :focus-visible{outline-color:var(--on);outline-offset:-6px}
+
+.love{padding:16vh var(--pad);min-height:100svh}
+.big{display:grid;grid-template-columns:auto 1fr;gap:10px 5vw;align-items:end}
+.num{font:900 clamp(150px,29vw,480px)/.76 var(--show);letter-spacing:-.03em;margin-left:-.03em}
+blockquote p{font:900 clamp(28px,3.4vw,58px)/1.12 var(--show);text-wrap:balance}
+blockquote footer{margin-top:14px;font-weight:700}
+.ask{margin-top:11vh}.ask h3{font-size:clamp(28px,3vw,46px)}
+.talk{display:flex;flex-wrap:wrap;gap:20px 3vw;align-items:end;justify-content:space-between;margin-top:26px;padding:0;list-style:none}
+.talk li{text-align:center;font-weight:700}.talk img{display:block;width:calc(var(--k)*min(23vw,350px));min-width:86px;margin:0 auto 8px;filter:drop-shadow(0 20px 16px rgba(18,4,50,.34))}
+.talk b{font:900 40px/1 var(--show);display:block}
+
+.visit{padding:14vh var(--pad) 5vh;min-height:100svh}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 6vw;margin-top:44px;align-items:stretch}
+.vg address{font:900 clamp(26px,2.5vw,40px)/1.2 var(--show)}
+.vg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;margin:26px 0 30px;font-size:21px}.vg dt{font-weight:700}
+.vg dd{margin:0}
+.map{border-radius:28px;overflow:hidden;min-height:min(50vh,460px);display:block;position:relative;background:#9fe4f8}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.foot{margin-top:9vh;font-size:16px;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;max-width:none}
+
+.bag{position:fixed;z-index:19;left:50%;bottom:22px;transform:translate(-50%,170%);visibility:hidden;transition:transform .5s cubic-bezier(.2,1.2,.3,1),visibility 0s .5s;background:var(--ink);color:#fff;box-shadow:0 18px 44px rgba(18,4,50,.42);gap:14px;min-height:62px;font-size:20px;white-space:nowrap}
+.bag.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,1.2,.3,1)}.bag:hover{transform:translate(-50%,-3px)}
+.bag b{background:#fff;color:var(--ink);border-radius:99px;min-width:34px;height:34px;display:grid;place-items:center;padding:0 9px}
+body.busy{overflow:hidden}body.busy main,body.busy>header,body.busy .bag{visibility:hidden;opacity:0}
+#order{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:var(--fg);overflow:hidden auto;transition:color .5s}#order::backdrop{background:none}
+.ord{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 4vw;padding:26px var(--pad) 40px;align-items:center}
+.back{position:fixed;top:22px;right:var(--pad);z-index:6;border:0;border-radius:99px;background:var(--fg);color:var(--on);font-weight:700;min-height:48px;padding:0 22px}
+.ord h2{font-size:clamp(46px,5.6vw,96px)}
+.lines{list-style:none;padding:0;margin:22px 0 24px}
+.lines li{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0;border-top:2px solid color-mix(in srgb,currentColor 28%,transparent);font-weight:700;font-size:20px;line-height:1.2}
+.lines img{width:68px;display:block}.lines .step{grid-area:auto;align-self:center}.lines .step button{min-width:42px;height:42px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f label{font-weight:700;font-size:17px;display:block}.f label:last-child{grid-column:1/-1}
+.f input,.f select{font:500 18px/1.3 "Gabarito",sans-serif;display:block;width:100%;height:54px;margin-top:5px;border:0;border-radius:16px;padding:0 16px;background:#fff;color:var(--ink)}
+.go{margin-top:22px;font-size:21px;min-height:62px;padding:8px 36px}.fine{margin-top:14px;font-size:16px;line-height:1.4;max-width:34em}
+.pk{position:relative;width:min(100%,86svh);aspect-ratio:1;justify-self:center}
+.pk>img,.pk .in{position:absolute;inset:0;width:100%;height:100%}.pk .shade{position:absolute;left:9%;right:9%;bottom:7%;height:17%;border-radius:50%;background:rgba(18,4,50,.42);filter:blur(22px)}
+.pk .in img{position:absolute;width:37%;translate:-50% -50%}
+.pk .lid{z-index:0}.pk .bk{z-index:1}.pk .in{z-index:2}.pk .fr{z-index:3}.pk .lid.over{z-index:4}
+.stk{position:absolute;z-index:5;left:50%;top:57.5%;width:32%;aspect-ratio:1.5;translate:-50% -50%;border-radius:50%;background:#ffe23c;color:var(--ink);display:grid;place-content:center;text-align:center;font-weight:700;font-size:clamp(12px,1.25vw,19px);line-height:1.15;opacity:0;transform:rotate(-7deg);box-shadow:0 5px 8px rgba(18,4,50,.3)}
+.stk b{font:900 2em/1 var(--show);padding-bottom:.18em}
+.edit,.done,.shout{grid-column:1;grid-row:1}.pk{grid-column:2;grid-row:1}.shout{font:900 clamp(44px,7.2vw,124px)/.95 var(--show);opacity:0;text-wrap:balance;pointer-events:none}
+.done{display:none}.slip{background:#fff;color:var(--ink);--fg:var(--ink);--on:#fff;padding:26px 28px 30px;margin:20px 0 22px;max-width:460px;font-size:19px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.slip ul{list-style:none;padding:0;margin:0 0 14px}.slip li{display:flex;gap:12px;padding:4px 0;font-weight:700}.slip li span{min-width:1.6em}.slip p{line-height:1.45}
+.wa{background:#1fbf5b;color:#04210f}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}.links button,.links a{border:0;background:none;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+#order[data-s=packing] .ord,#order[data-s=packed] .ord{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#order[data-s=packing] .edit{opacity:.0;pointer-events:none;transition:opacity .3s}#order[data-s=packing] .back{visibility:hidden}
+#order[data-s=packing]{overflow:hidden}#order[data-s=packed] .edit{display:none}#order[data-s=packed] .done{display:block}
+
+.foot button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+
+@media(max-width:900px){
+ .map{min-height:0;aspect-ratio:640/420}
+ :root{--head:64px}body{font-size:18px}
+ header{gap:12px}header nav a:not([href='#menu']){display:none}.logo{font-size:22px}
+ .hero{height:auto;min-height:100svh;padding-top:calc(var(--head) + 4px);padding-bottom:20px}
+ h1{font-size:min(20vw,15vh);text-align:left;margin:0;white-space:normal;line-height:.86}.side{position:static;width:auto}.tag{margin:30px 0 14px;font-size:18px}.stage .bit:nth-last-child(2){display:none}.now{margin-top:14px;font-size:17px}.side .btn{min-height:50px}
+ .stage{position:relative;left:auto;bottom:auto;translate:none;width:min(88vw,40svh);margin:0 auto;flex:none}
+ .cap h2{font-size:29px}.cap p{font-size:16px;margin-top:4px;min-height:2.8em}
+ .tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;margin:6px calc(var(--pad)*-1) 0;padding:6px var(--pad) 0}.tabs button{--b:76px;flex:none}
+ .layers .ttl{max-width:none;right:var(--pad)}.layers .ttl p{font-size:16px;margin-top:8px}.stack{width:min(64vw,44svh);margin:17vh 34vw 0 0}.ly span{font-size:17px;gap:7px;left:94%}.ly span::before{width:12px}
+ .grp{padding:12vh var(--pad) 6vh}.grp h2{font-size:16.6vw}.grid{gap:5vh 0;margin-top:2vh}.dish,.dish:nth-child(1),.dish:nth-child(2),.four .dish{grid-column:1/-1}.dish img,.dish:nth-child(n+3) img,.four .dish img{width:min(92%,42svh)}
+ .ord,#order[data-s=packing] .ord,#order[data-s=packed] .ord{grid-template-columns:minmax(0,1fr);padding-top:84px;align-items:start}.back{top:14px}.pk{width:min(100%,56svh)}#order[data-s=edit] .pk{display:none}
+ #order[data-s=packing] .edit{display:none}#order[data-s=packing] .ord{align-items:center;padding-top:26px}#order[data-s=packed] .pk{order:-1;width:min(88%,40svh);margin:-4svh auto -2svh}.stk{font-size:min(3vw,13px)}#order[data-s=packed] .stk{font-size:min(2.2vw,10px)}#order[data-s=packed] .shout{display:none}.edit,.done,.shout,.pk{grid-column:1;grid-row:auto}.shout{order:-2;min-height:2em;text-align:center;font-size:10.6vw;margin-bottom:5vh;align-content:end}#order[data-s=edit] .shout{display:none}.ord{align-content:start}.back{min-height:46px;padding:0 18px}.lines li{font-size:18px;grid-template-columns:58px minmax(0,1fr) auto}.lines img{width:58px}.go{width:100%}.bag{bottom:16px;width:calc(100vw - 32px);justify-content:space-between;padding:8px 14px 8px 26px}.dish{padding:0 2px}.step button{min-height:48px}.love{padding-top:13vh}#order[data-s=packing] .ord{align-content:center}
+ .big{grid-template-columns:1fr}.num{font-size:46vw}.vg{grid-template-columns:1fr}
+ .talk{justify-content:space-between}.talk img{width:calc(var(--k)*38vw)}
+ .foot{padding-bottom:120px}.f{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
+.cats{display:none}
+@media(max-width:900px){.cats{display:flex;position:sticky;top:var(--head);z-index:15;gap:6px;padding:0 calc(var(--pad) - 10px) 10px;background:var(--fg);color:var(--on);transition:background-color .5s,color .5s}
+.cats button{flex:1 1 auto;border:0;border-radius:99px;min-height:46px;padding:0 10px;background:none;color:inherit;font-weight:700;font-size:17px;white-space:nowrap}.cats [aria-current=true]{background:var(--on);color:var(--fg)}.cats :focus-visible{outline-color:var(--on);outline-offset:-4px}
+.grp{min-height:0;padding:44px var(--pad) 34px;scroll-margin-top:54px}.grp h2{font-size:15vw}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;margin-top:10px}.dish,.dish:nth-child(1),.dish:nth-child(2),.four .dish{grid-column:auto;display:flex;flex-direction:column;gap:4px;padding:0}
+.dish img,.dish:nth-child(n+3) img,.four .dish img{width:112%;max-width:none;margin:-4% -6% -2%}
+.dish h3{font-size:22px}.dish p{font-size:16px;line-height:1.35}.dish .step{align-self:stretch;margin-top:auto;justify-content:space-between}.dish .step .add{flex:1}.dish p{margin-bottom:8px}
+.dish:last-child:nth-child(odd){grid-column:1/-1}.dish:last-child:nth-child(odd) img{width:62%;margin:-3% auto -2%}}
+</style>
+</head>
+<body class="white">
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<a class="skip" href="#menu" data-i="skip"></a>
+<header><a class="logo" href="#top">El Yori</a>
+<nav aria-label="Main"><a href="#layers" data-i="nLayers"></a><a href="#menu" data-i="nMenu"></a><a href="#love" data-i="nLove"></a><a href="#visit" data-i="nVisit"></a></nav>
+<div class="lang" role="group" aria-label="Language / Idioma"><button type="button" lang="en" data-l="en">EN</button><button type="button" lang="es" data-l="es">ES</button></div></header>
+<main>
+<section class="hero" id="top">
+  <h1>Mariscos El Yori</h1>
+  <div class="side l"><p class="tag" data-i="tag"></p><div class="acts"><a class="btn" href="#menu" data-i="start"></a></div><span class="now" id="now"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="side r"><div class="cap" aria-live="polite"><h2 id="cn"></h2><p id="ct"></p></div><div class="tabs" id="tabs" role="group" aria-label="Dishes"></div></div>
+</section>
+<section class="layers" id="layers" data-p="rojo"><div class="pin" id="pin"><div class="ttl"><h2 data-i="layT"></h2><p data-i="layP"></p></div><div class="stack" id="stack"></div></div></section>
+<div id="menu"></div>
+<section class="love" id="love" data-p="verde"><div class="big"><div class="num" aria-hidden="true">4.8</div><div><h2 class="vh" data-i="loveT" style="font-size:clamp(30px,3.6vw,60px)"></h2><blockquote style="margin-top:40px"><p lang="en">“I think I found my favorite Cahuamanta spot in Arizona!”</p><footer data-i="by"></footer></blockquote></div></div>
+<div class="ask"><h3 data-i="talkT"></h3><ul class="talk" id="talk"></ul></div></section>
+<section class="visit" id="visit" data-p="tacos"><h2 data-i="visT"></h2>
+<div class="vg"><div><address>2730 W Van Buren St<br>Phoenix, AZ 85009</address><dl><dt data-i="d1"></dt><dd data-i="h1"></dd><dt data-i="d2"></dt><dd data-i="h2"></dd></dl><div class="acts"><a class="btn" href="tel:+16027574029">(602) 757-4029</a><a href="https://www.google.com/maps/dir/?api=1&destination=Mariscos+El+Yori+2730+W+Van+Buren+St+Phoenix+AZ" target="_blank" rel="noopener"><b data-i="dir"></b></a></div></div>
+<a class="map" href="https://www.google.com/maps/search/?api=1&query=Mariscos+El+Yori+2730+W+Van+Buren+St+Phoenix+AZ" target="_blank" rel="noopener" aria-label="Map: Mariscos El Yori, near N 27th Ave and W Van Buren St"><svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice"><rect width="640" height="420" fill="#9fe4f8"/><path d="M400 0h240v120H400z" fill="#d9f53a"/><g fill="#d5f4fc"><path d="M0 0h340v90H0zM0 128h340v110H0zM0 306h340v114H0zM400 158h240v80H400zM400 306h240v114H400z"/></g><g fill="none" stroke="#fff"><path d="M370-10v440" stroke-width="38"/><path d="M-10 272h660" stroke-width="44"/><path d="M-10 109h660M-10 372h660" stroke-width="13"/></g><g fill="#160a45" font-family="Gabarito,sans-serif" font-weight="700" font-size="19"><text x="440" y="279">W Van Buren St</text><text transform="translate(377 210) rotate(-90)">N 27th Ave</text><text x="470" y="100" font-size="15">W Polk St</text></g><g transform="translate(238 246)"><path d="M0 0C-12-24-44-44-44-78a44 44 0 0 1 88 0C44-44 12-24 0 0z" fill="#ff3f7a"/><circle cy="-78" r="17" fill="#fff"/></g><text x="238" y="106" text-anchor="middle" font-family="Sansita Swashed" font-size="30" fill="#160a45">El Yori</text></svg></a></div>
+<div class="foot"><p data-i="foot"></p><p data-i="foot2"></p></div></section>
+</main>
+<button class="btn bag" id="bag" type="button"><span data-i="bag"></span><b id="bn">0</b></button>
+<dialog id="order" data-s="edit" aria-labelledby="ot"><button class="back" id="back" type="button" data-i="back"></button><div class="ord">
+<div class="edit"><h2 id="ot" data-i="ordT"></h2><ul class="lines" id="lines"></ul><form id="form"><div class="f"><label><span data-i="fName"></span><input id="fn" name="name" autocomplete="given-name" maxlength="40" required></label><label><span data-i="fTime"></span><select id="ft" name="time" required></select></label><label><span data-i="fNote"></span><input id="fo" name="note" maxlength="160"></label></div><button class="btn go" data-i="pack"></button></form><p class="fine" data-i="fine"></p></div>
+<div class="done"><h2 id="dt" tabindex="-1" data-i="doneT"></h2><div class="slip"><ul id="sl"></ul><p id="sp"></p></div><a class="btn go wa" id="wa" target="_blank" rel="noopener" data-i="wa"></a><p class="fine" id="wn"></p><div class="links"><button type="button" id="copy" data-i="copy"></button><a href="tel:+16027574029" data-i="callI"></a><button type="button" id="edit" data-i="change"></button></div></div>
+<div class="pk" id="pk" aria-hidden="true"><div class="shade"></div><img class="lid" id="lid" alt=""><img class="bk" src="media/box-back.webp" alt=""><div class="in" id="in"></div><img class="fr" src="media/box-front.webp" alt=""><div class="stk" id="stk"></div></div><div class="shout" id="shout" aria-hidden="true"></div>
+</div></dialog>
+<script>
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Colours: two shades that swirl together, the salsa colour that bleeds out from the dish, and the clean colour in between so the mix never turns muddy */
+const PAL={verde:['#5a1fe0','#3a0bb0','#ff4fa6','#a62ee8',1],rojo:['#5cf0de','#1fd3cf','#fff04a','#b2f58c',0],tosti:['#ff9f2e','#ff7a1c','#ff4f92','#ff6a58',0],coctel:['#dcbcff','#b893ff','#ff8cc4','#eea4e6',0],tacos:['#ff4a3d','#f52c58','#ffc02e','#ff842e',0],pulpo:['#00797c','#004f58','#2ee6a2','#0db28e',1],molcajete:['#d9f53a','#a5e41c','#00cfa4','#6bdf5c',0],manta:['#1740ea','#0a22aa','#16dcea','#188cf6',1]};
+/* WhatsApp number that receives the orders, digits only with country code, for example 16025550123.
+   While it is empty, WhatsApp asks the customer who to send the order to. */
+const WHATSAPP='';
+/* All words on the page. Change a dish here and it changes everywhere. */
+const T={en:{skip:'Skip to the menu',nLayers:'The aguachile',nMenu:'Menu',nLove:'Reviews',nVisit:'Visit',tag:'Mexican seafood on Van Buren Street in Phoenix, open every day from 9 AM.',start:'Order for pickup',add:'Add',more:'One more',less:'One less',bag:'See my order',back:'Back to the menu',ordT:'Your pickup order',empty:'Nothing here yet. Go back and add a dish.',fName:'Your name',fTime:'Pickup time',fNote:'Note for the kitchen (optional)',pack:'Pack my order',fine:'Prices are not on this site yet. The restaurant tells you the total when it replies.',today:'Today',tom:'Tomorrow',doneT:'Packed and ready to send',wa:'Send it on WhatsApp',waTo:'WhatsApp opens with this list written out. Press send there. It is an order once the restaurant replies.',waAny:'WhatsApp opens with this list written out. Choose who gets it, then press send.',copy:'Copy the list',copied:'Copied',callI:'Call instead',change:'Change the order',pick:'Pickup',msg:['Hi Mariscos El Yori, I would like to order for pickup:','Name','Pickup','Note','Please confirm the total and the time. Thank you!'],layT:'What goes in an aguachile',layP:'Shrimp cured in lime and chile, served cold. Keep scrolling to take it apart.',L:['Lime and green chile','Cucumber','Shrimp','Avocado','Red onion','Chile and cilantro'],loveT:'out of 5, from 269 Google reviews',by:'Lilian Esco, on Google',talkT:'How many reviews mention each dish',talk:['Aguachile','Cahuamanta','Molcajete','Octopus taco'],visT:'Come hungry',d1:'Mon to Thu',h1:'9 AM to 6 PM',d2:'Fri to Sun',h2:'9 AM to 7 PM',dir:'Get directions',foot:'Concept site, not the restaurant’s official page. Dishes and prices can change, so call to check.',foot2:'The food pictures are 3D illustrations.',open:h=>'Open now, until '+h+' PM',shut:'Closed now, opens at 9 AM'},
+es:{skip:'Ir al menú',nLayers:'El aguachile',nMenu:'Menú',nLove:'Reseñas',nVisit:'Visítanos',tag:'Mariscos mexicanos en la calle Van Buren de Phoenix, abierto todos los días desde las 9 AM.',start:'Ordena para recoger',add:'Agregar',more:'Uno más',less:'Uno menos',bag:'Ver mi orden',back:'Volver al menú',ordT:'Tu orden para recoger',empty:'Aún no hay nada. Regresa y agrega un platillo.',fName:'Tu nombre',fTime:'Hora de recoger',fNote:'Nota para la cocina (opcional)',pack:'Empacar mi orden',fine:'Este sitio aún no tiene precios. El restaurante te dice el total cuando conteste.',today:'Hoy',tom:'Mañana',doneT:'Empacada y lista para enviar',wa:'Enviar por WhatsApp',waTo:'WhatsApp se abre con esta lista ya escrita. Presiona enviar. Será una orden cuando el restaurante conteste.',waAny:'WhatsApp se abre con esta lista ya escrita. Elige a quién enviarla y presiona enviar.',copy:'Copiar la lista',copied:'Copiada',callI:'Mejor llamar',change:'Cambiar la orden',pick:'Recoger',msg:['Hola Mariscos El Yori, quiero ordenar para recoger:','Nombre','Recoger','Nota','Por favor confirmen el total y la hora. ¡Gracias!'],layT:'Qué lleva un aguachile',layP:'Camarón curtido en limón y chile, servido frío. Sigue bajando para desarmarlo.',L:['Limón y chile verde','Pepino','Camarón','Aguacate','Cebolla morada','Chile y cilantro'],loveT:'de 5, en 269 reseñas de Google',by:'Lilian Esco, en Google',talkT:'Cuántas reseñas mencionan cada platillo',talk:['Aguachile','Cahuamanta','Molcajete','Taco de pulpo'],visT:'Ven con hambre',d1:'Lun a jue',h1:'9 AM a 6 PM',d2:'Vie a dom',h2:'9 AM a 7 PM',dir:'Cómo llegar',foot:'Sitio de concepto, no es la página oficial del restaurante. Los platillos y precios pueden cambiar; llama para confirmar.',foot2:'Las imágenes de comida son ilustraciones 3D.',open:h=>'Abierto ahora, hasta las '+h+' PM',shut:'Cerrado ahora, abre a las 9 AM'}};
+const STAR=[['verde','Aguachile verde','Shrimp cured in lime and green chile, with cucumber, red onion and avocado.','Camarón curtido en limón y chile verde, con pepino, cebolla morada y aguacate.'],['rojo','Aguachile rojo','The same lime-cured shrimp in a red chile salsa.','El mismo camarón curtido en limón, en salsa de chile rojo.'],['tosti','Tostiaguachiles','Aguachile piled over tortilla chips.','Aguachile servido sobre totopos.'],['coctel','Cóctel Yori','The house seafood cocktail, served cold.','El coctel de mariscos de la casa, bien frío.'],['tacos','Tacos de camarón empanizado','Breaded shrimp, fried and folded into tortillas.','Camarón empanizado y frito, en tortilla.'],['pulpo','Taco de pulpo enchiloso','Octopus with chile in a warm tortilla.','Pulpo con chile en tortilla caliente.'],['molcajete','Molcajete','Seafood piled into a bowl of volcanic stone. Bring someone to share it.','Mariscos servidos en piedra volcánica. Trae con quién compartirlo.'],['manta','Cahuamanta','A stew of ray and shrimp from the coast of Sonora.','Caldo de mantarraya y camarón, de la costa de Sonora.']];
+const MENU=[{p:'rojo',en:'Aguachiles',es:'Aguachiles',it:[['Aguachiles verdes','Shrimp in lime and green chile.','Camarón en limón y chile verde.','verde'],['Aguachile verde especial','The house version of the green one.','La versión de la casa del verde.','verdeb','verde'],['Aguachiles rojos','Shrimp in lime and red chile.','Camarón en limón y chile rojo.','rojo'],['Tostiaguachiles','Aguachile over tortilla chips.','Aguachile sobre totopos.','tosti'],['Cóctel Yori','The house seafood cocktail.','El coctel de mariscos de la casa.','coctel']]},
+{p:'pulpo',en:'Tacos',es:'Tacos',it:[['Camarón empanizado','Breaded, fried shrimp.','Camarón empanizado y frito.','tacos'],['Camarón enchilado','Shrimp in chile sauce.','Camarón en salsa de chile.','enchi','tosti'],['Pulpo enchiloso','Octopus with chile.','Pulpo con chile.','pulpo'],['Tacos de manta','Stewed ray in a tortilla.','Mantarraya guisada en tortilla.','tmanta','manta']]},
+{p:'molcajete',en:'House plates',es:'De la casa',it:[['Molcajete super recomendado','A stone bowl full of seafood.','Piedra llena de mariscos.','molcajete'],['Cahuamanta','Ray and shrimp stew.','Caldo de mantarraya y camarón.','manta'],['Vichy con aleta','Cahuamanta broth with ray fin.','Caldo de cahuamanta con aleta.','manta','coctel'],['El Yori especial','The plate with their name on it. Ask what is in it.','El platillo que lleva su nombre. Pregunta qué trae.','closed','verde'],['El Shakal especial','A house plate. Ask what is in it.','Platillo de la casa. Pregunta qué trae.','closed','tacos']]}];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},img=(n,c,lazy)=>{const i=new Image();if(lazy)i.loading='lazy';i.alt='';if(c)i.className=c;i.src='media/'+n+'.webp';return i};
+let kick=0,need=true,lang='en',cur=0,sect='top';
+/* ---------- Build ---------- */
+const dishes=STAR.map(([k],i)=>{const d=img(k,'d'+(i?' wait':' on'));d.width=d.height=1100;$('stage').append(d);const b=el('button');b.type='button';b.append(img(k));b.onclick=()=>show(i,1);$('tabs').append(b);return{k,d,b}});
+const BITS=[['shrimp',-9,4,21,34,-20],['lime',88,2,15,-26,30],['cil',2,80,15,22,60],['avo',84,80,17,-38,-50],['lime',12,-7,10,16,200],['cil',101,14,10,-18,10]].map(([n,x,y,w,z,r])=>{const i=img(n,'bit');i.style.cssText=`--x:${x}%;--y:${y}%;--w:${w}%`;$('stage').append(i);return{i,z,r}});
+['base','cucumber','shrimp','avocado','onion','top'].forEach((n,i)=>{const l=el('div','ly');l.style.setProperty('--i',i);l.append(img('l-'+n,'',1),el('span'));$('stack').append(l)});const LY=[...document.querySelectorAll('.ly')];
+const ALL=MENU.flatMap(g=>g.it.map(a=>({n:a[0],en:a[1],es:a[2],pic:a[3],pal:a[4]||a[3],q:0,steps:[]})));
+const stepper=o=>{const w=el('div','step'),b=(c,t,d)=>{const x=el('button',c,t);x.type='button';x.onclick=()=>add(o,d,x);return x};w.append(b('add','',1),b('less','−',-1),el('output'),b('more','+',1));o.steps.push(w);return w};
+const cats=el('nav','cats');$('menu').append(cats);let k0=0;MENU.forEach(g=>{const s=el('section','grp');s.dataset.p=g.p;const h=el('h2'),u=el('ul','grid'+(g.it.length===4?' four':''));s.append(h,u);g.h=h;g.b=el('button');g.b.type='button';g.b.onclick=()=>s.scrollIntoView();g.s=s;cats.append(g.b);g.it.forEach(()=>{const o=ALL[k0++],li=el('li','dish'),i=img(o.pic,'',1),n=el('h3','',o.n);i.width=i.height=900;n.lang='es';o.p=el('p');o.li=li;o.i=i;li.append(i,n,o.p,stepper(o));u.append(li)});$('menu').append(s)});
+[['verde',16],['manta',15],['molcajete',4],['pulpo',4]].forEach(([k,n])=>{const l=el('li');l.style.setProperty('--k',Math.sqrt(n/16));l.append(img(k,'',1),el('b','',n),el('span'));$('talk').append(l)});
+/* ---------- The order ---------- */
+const count=()=>ALL.reduce((a,o)=>a+o.q,0),chosen=()=>ALL.filter(o=>o.q>0),O=$('order'),wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+function sync(){const t=T[lang];ALL.forEach(o=>{o.p.textContent=o[lang];o.steps.forEach(w=>{w.classList.toggle('has',o.q>0);const[a,l,n,m]=w.children;a.textContent=t.add;a.setAttribute('aria-label',t.add+': '+o.n);l.setAttribute('aria-label',t.less+': '+o.n);m.setAttribute('aria-label',t.more+': '+o.n);n.textContent=o.q})});const c=count();$('bn').textContent=c;$('bag').classList.toggle('on',c>0)}
+function add(o,d,b){const w=b.parentElement,inOrder=O.open;o.q=Math.max(0,Math.min(20,o.q+d));sync();if(inOrder&&!o.q){lines();return}
+ const f=b.offsetParent?b:[...w.children].find(x=>x.offsetParent&&x.tagName==='BUTTON'&&x.className!=='less');if(f)f.focus({preventScroll:true});
+ if(d>0&&!inOrder){/* this dish's colours pour out from its plate */const s=o.li.closest('section');s.dataset.p=o.pal;s.hot=o.i;need=true;if(!still)o.i.animate([{transform:'none'},{transform:'translateY(-26px) rotate(14deg) scale(1.1)',offset:.35},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,1.3,.5,1)'})}}
+function lines(){ALL.forEach(o=>o.steps.length=1);const c=chosen();$('lines').replaceChildren(...(c.length?c.map(o=>{const l=el('li');l.append(img(o.pic),el('span','',o.n),stepper(o));l.children[1].lang='es';return l}):[el('li','',T[lang].empty)]));if(!c.length)$('lines').firstChild.style.display='block';document.querySelector('#form .go').disabled=!c.length;sync()}
+/* Pickup times: every half hour the restaurant is open, today and tomorrow, Phoenix time (UTC-7 all year) */
+const clockT=m=>(Math.floor(m/60)+11)%12+1+':'+String(m%60).padStart(2,'0')+(m<720?' AM':' PM');
+function times(){const old=$('ft').value,p=new Date(Date.now()-7*36e5),now=p.getUTCHours()*60+p.getUTCMinutes();$('ft').replaceChildren();[0,1].forEach(k=>{const d=new Date(+p+k*864e5),day=d.getUTCDay(),end=(day===0||day>4?19:18)*60,g=el('optgroup'),name=d.toLocaleDateString(lang==='en'?'en-US':'es-MX',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});g.label=(k?T[lang].tom:T[lang].today)+', '+name;for(let m=570;m<end;m+=30)if(k||m>=now+30){const o=el('option','',clockT(m));o.value=d.toISOString().slice(0,10)+' '+m;o.dataset.t=name+', '+clockT(m);g.append(o)}if(g.children.length)$('ft').append(g)});if([...$('ft').options].some(o=>o.value===old))$('ft').value=old}
+const LID=[112,104,94,82,68,53,38,24,12,4,0].map(a=>{const i=new Image();i.a=a;return i});const lidTo=i=>{$('lid').src=LID[i].src;$('lid').classList.toggle('over',LID[i].a<90)};
+function mode(m){O.dataset.s=m;O.scrollTop=0;need=true}
+function openOrder(){LID.forEach(i=>{if(!i.src)i.src='media/lid-'+i.a+'.webp'});chosen().forEach(o=>new Image().src='media/go-'+goOf(o)+'.webp');mode('edit');SP=1.5;pour('rojo');lidTo(0);$('in').replaceChildren();$('stk').getAnimations().forEach(a=>a.cancel());$('stk').style.opacity=0;lines();times();document.body.classList.add('busy');if(!O.open)O.showModal();need=true}
+const goOf=o=>o.pic==='verdeb'?'verde':o.pic;
+O.addEventListener('close',()=>{document.body.classList.remove('busy');run++;lines();need=true});$('bag').onclick=openOrder;$('back').onclick=()=>O.close();$('edit').onclick=openOrder;
+/* where each bowl sits in the box: across %, down %, drawn from the back row to the front */
+const SPOT=[[36,65],[64,65],[37,73],[63,73],[50,61],[50,70]];let run=0;
+$('form').onsubmit=async e=>{e.preventDefault();const c=chosen();if(!c.length)return;const me=++run;slip();mode('packing');pour('molcajete');
+ const seq=c.map(o=>o);for(let k=1;seq.length<6&&k<6;k++)c.forEach(o=>{if(seq.length<6&&o.q>k)seq.push(o)});const show6=seq.slice(0,6),P=$('pk'),S=$('shout');await wait(350);
+ for(let i=0;i<show6.length;i++){if(me!==run)return;const o=show6[i],first=show6.indexOf(o)===i,b=img('go-'+goOf(o)),[x,y]=SPOT[i];b.style.cssText='left:'+x+'%;top:'+y+'%;z-index:'+Math.round(y+(i>3?20:0));try{await b.decode()}catch(_){}$('in').append(b);
+  if(first){S.textContent=(o.q>1?o.q+' × ':'')+o.n;if(!still)S.animate([{opacity:0,transform:'translateY(26px) scale(.9)'},{opacity:1,transform:'none',offset:.18},{opacity:1,transform:'none',offset:.8},{opacity:0,transform:'translateY(-18px)'}],{duration:860})}
+  if(!still){const sd=i%2?1:-1;b.animate([{transform:'translate('+sd*70+'%,-250%) rotate('+sd*38+'deg) scale(1.35)',opacity:0,easing:'cubic-bezier(.5,0,.9,.6)'},{opacity:1,offset:.12,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'none',offset:.58,easing:'ease-out'},{transform:'translateY(-13%) rotate('+-sd*5+'deg)',offset:.76,easing:'ease-in'},{transform:'none'}],{duration:760,fill:'backwards'});P.animate([{transform:'none'},{transform:'none',offset:.55},{transform:'translateY(1.6%) scale(1.025,.965)',offset:.66},{transform:'scale(.99,1.012)',offset:.82},{transform:'none'}],{duration:760})}await wait(i<show6.length-1?640:900)}
+ for(let i=1;i<LID.length;i++){if(me!==run)return;lidTo(i);await wait(i<4?55:38)}if(!still)P.animate([{transform:'scale(1.03,.95)'},{transform:'scale(.985,1.02)'},{transform:'none'}],{duration:320,easing:'ease-out'});await wait(260);if(me!==run)return;
+ $('stk').style.opacity=1;if(!still){$('stk').animate([{opacity:0,transform:'rotate(24deg) scale(3)'},{opacity:1,transform:'rotate(-7deg) scale(.9)',offset:.6,easing:'ease-out'},{transform:'rotate(-7deg) scale(1)'}],{duration:420,easing:'cubic-bezier(.5,0,.9,.5)'});pour('coctel')}await wait(700);if(me!==run)return;mode('packed');$('dt').focus({preventScroll:true})};
+let text='';function slip(){const t=T[lang],m=t.msg,c=chosen(),when=$('ft').selectedOptions[0],w=when?when.dataset.t:'',n=$('fn').value.trim(),note=$('fo').value.trim();
+ $('sl').replaceChildren(...c.map(o=>{const l=el('li');l.append(el('span','',o.q+' ×'),el('b','',o.n));return l}));$('sp').replaceChildren();[[m[1],n],[m[2],w],...(note?[[m[3],note]]:[])].forEach(([a,b])=>$('sp').append(a+': ',el('b','',b),el('br')));$('stk').replaceChildren(el('b','','El Yori'),el('span','',n),el('span','',w.split(', ').pop()));
+ text=[m[0],'',...c.map(o=>o.q+' x '+o.n),'',m[1]+': '+n,m[2]+': '+w,...(note?[m[3]+': '+note]:[]),'',m[4]].join('\n');$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);$('wn').textContent=WHATSAPP?t.waTo:t.waAny}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('copy').textContent=T[lang].copied;setTimeout(()=>$('copy').textContent=T[lang].copy,1800)}catch(e){}};
+function clock(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),end=/Fri|Sat|Sun/.test(p.weekday)?19:18,on=+p.hour>=9&&+p.hour<end;$('now').textContent=on?T[lang].open(end-12):T[lang].shut;$('now').classList.toggle('shut',!on)}
+function words(){const t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));LY.forEach((l,i)=>l.lastChild.textContent=t.L[i]);MENU.forEach(g=>g.h.textContent=g.b.textContent=g[lang]);cats.setAttribute('aria-label','Menu');[...$('talk').children].forEach((l,i)=>l.lastChild.textContent=t.talk[i]);STAR.forEach((s,i)=>dishes[i].b.setAttribute('aria-label',s[1]));cap();clock();sync()}
+const cap=()=>{const s=STAR[cur];$('cn').textContent=s[1];$('ct').textContent=s[lang==='en'?2:3]};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.yori=lang}catch(e){}words()});
+function show(i,user){if(i===cur&&user)return;const a=dishes[cur],b=dishes[i];a.d.classList.remove('on');b.d.classList.add('wait');void b.d.offsetWidth;b.d.classList.remove('wait');b.d.classList.add('on');cur=i;kick=1;dishes.forEach((d,j)=>d.b.setAttribute('aria-pressed',j===i));cap();if(sect==='top')pour(b.k)}
+/* ---------- The liquid background ---------- */
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255),sea=$('sea');
+let SP=1.5,A=PAL.verde.slice(0,4).map(hex),B=A.map(c=>[...c]),t0=-9,now='verde',centre=[.7,.5],from=[.7,.5],gl=null,U={};
+function pour(k){if(k===now)return;if((performance.now()/1000-t0)/SP>.4)A=B.map(c=>[...c]);SP=O.open&&O.dataset.s==="packing"?1.1:1.5;B=PAL[k].slice(0,4).map(hex);t0=performance.now()/1000;now=k;from=[...centre];document.body.classList.toggle('white',!!PAL[k][4]);document.documentElement.style.setProperty('--bg',PAL[k][1]);document.querySelector('meta[name=theme-color]').content=PAL[k][1];if(still)draw(9)}
+try{gl=sea.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(gl){gl.getExtension('OES_standard_derivatives');const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x},P=gl.createProgram();
+gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`#extension GL_OES_standard_derivatives : enable
+precision highp float;uniform vec2 R,C,F,M;uniform float t,g,y;uniform vec3 a0,a1,a2,a3,b0,b1,b2,b3;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float s(vec2 p){return n(p)*.68+n(p*2.1+7.)*.32;}
+vec3 ink(vec3 a,vec3 b,vec3 c,vec3 e,vec2 q,float v,float d){float k=smoothstep(.30,.70,v);vec3 o=mix(a,b,k);float r=smoothstep(.72,.12,d+(s(q*2.6-v*2.)-.5)*.75);float w=smoothstep(.0,.05,abs(fract(v*5.5+d*1.1)-.5)-.24);float l=r*mix(.35,1.,w)*.96;return l<.5?mix(o,e,l*2.):mix(e,c,l*2.-1.);}
+void main(){vec2 p=gl_FragCoord.xy/R.y;p.y=1.-p.y;float as=R.x/R.y;vec2 c=vec2(C.x*as,C.y),f=vec2(F.x*as,F.y),m=vec2(M.x*as,M.y);vec2 q=p+vec2(0.,y);
+vec2 e=p-m;q+=vec2(-e.y,e.x)*exp(-dot(e,e)*7.)*.55;
+vec2 w=vec2(s(q*1.5+t*.05),s(q*1.5+vec2(5.2,1.3)-t*.04));vec2 z=q+1.25*(w-.5);float v=s(z*1.7+vec2(t*.03,-t*.05)+w.yx*1.1);
+float d=length(p-c);vec3 A=ink(a0,a1,a2,a3,z,v,d),B=ink(b0,b1,b2,b3,z,v,d);
+float edge=length(p-f)+(v-.5)*.9+(w.x-.5)*.5;float k=smoothstep(.0,.035,g*(as+1.4)-.35-edge);
+vec3 o=mix(A,B,k);
+#ifdef GL_OES_standard_derivatives
+vec3 nn=normalize(vec3(dFdx(v),dFdy(v),1./R.y*3.2));float sp=pow(max(0.,dot(nn,normalize(vec3(-.45,.6,.66)))),26.);o=mix(o,vec3(1.),sp*.34);o*=1.-.1*smoothstep(.55,.0,dot(nn,normalize(vec3(-.45,.6,.66))));
+#endif
+gl_FragColor=vec4(o,1.);}`));
+gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error('link');gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);for(const k of['R','C','F','M','t','g','y','a0','a1','a2','a3','b0','b1','b2','b3'])U[k]=gl.getUniformLocation(P,k)}}catch(e){console.warn('No liquid background:',e.message);gl=null}
+/* The same liquid, worked out on the processor at a small size, for computers without WebGL */
+let c2=null,id2,W2=0,H2=0;if(!gl){const k=sea.cloneNode();sea.replaceWith(k);c2=k.getContext('2d')}const sea2=c2&&c2.canvas;
+const TB=new Float32Array(65536);{let q=9;for(let i=0;i<65536;i++){q=(q*16807)%2147483647;TB[i]=q/2147483647}}
+const nz=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y);let u=x-X,v=y-Y;u=u*u*u*(u*(u*6-15)+10);v=v*v*v*(v*(v*6-15)+10);const a=X&255,b=X+1&255,c=(Y&255)<<8,d=(Y+1&255)<<8,p=TB[c+a],q=TB[d+a],m=p+(TB[c+b]-p)*u;return m+(q+(TB[d+b]-q)*u-m)*v},s2=(x,y)=>nz(x,y)*.68+nz(x*2.1+7,y*2.1+7)*.32,ss=(a,b,x)=>{x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)};
+let VL=new Float32Array(0);function draw2(t){if(VL.length<W2+1)VL=new Float32Array(W2+1);let vp=0;const g0=still?1:Math.min(1,(performance.now()/1000-t0)/SP),g=(1-(1-g0)**2)*1.25,as=W2/H2,D=id2.data,cx=centre[0]*as,cy=centre[1],fx=from[0]*as,fy=from[1],mx=M[0]*as,my=M[1],off=scrollY/innerHeight*.22,reach=g*(as+1.4)-.35;let o=0;
+ for(let j=0;j<H2;j++)for(let i=0;i<W2;i++,o+=4){const x=(i+.5)/H2,y=(j+.5)/H2,ex=x-mx,ey=y-my,tw=Math.exp(-(ex*ex+ey*ey)*7)*.55,qx=x-ey*tw,qy=y+off+ex*tw,w1=s2(qx*1.5+t*.05,qy*1.5+t*.05),w2=s2(qx*1.5+5.2-t*.04,qy*1.5+1.3-t*.04),zx=qx+1.25*(w1-.5),zy=qy+1.25*(w2-.5),v=s2(zx*1.7+t*.03+w2*1.1,zy*1.7-t*.05+w1*1.1),d=Math.hypot(x-cx,y-cy);
+  const Q=Math.hypot(x-fx,y-fy)+(v-.5)*.9+(w1-.5)*.5,k=ss(0,.05,reach-Q),m=ss(.3,.7,v),rr=ss(.72,.12,d+(s2(zx*2.6-v*2,zy*2.6-v*2)-.5)*.75),fr=v*5.5+d*1.1,ww=ss(0,.09,Math.abs(fr-Math.floor(fr)-.5)-.24),l=rr*(.35+.65*ww)*.96,lo=l<.5,l2=lo?l*2:l*2-1;const gx=i?v-vp:0,gy=j?VL[i]-v:0,nq=3.2/H2,nl=(gx*-.45+gy*.6+nq*.66)/Math.sqrt(gx*gx+gy*gy+nq*nq),sp=nl>0?Math.pow(nl,26)*.34:0,dk=1-.1*ss(.55,0,nl);vp=v;VL[i]=v;
+  for(let c=0;c<3;c++){let a=A[0][c]+(A[1][c]-A[0][c])*m,b=B[0][c]+(B[1][c]-B[0][c])*m;if(lo){a+=(A[3][c]-a)*l2;b+=(B[3][c]-b)*l2}else{a=A[3][c]+(A[2][c]-A[3][c])*l2;b=B[3][c]+(B[2][c]-B[3][c])*l2}let e=a+(b-a)*k;e+=(1-e)*sp;D[o+c]=e*dk*255}D[o+3]=255}c2.putImageData(id2,0,0)}
+const size=()=>{if(c2){const k=Math.sqrt(26000/(innerWidth*innerHeight));W2=sea2.width=Math.round(innerWidth*k);H2=sea2.height=Math.round(innerHeight*k);id2=c2.createImageData(W2,H2);if(still)draw(9);return}const k=Math.min(.6,900/Math.max(innerWidth,innerHeight));sea.width=Math.round(innerWidth*k);sea.height=Math.round(innerHeight*k);gl.viewport(0,0,sea.width,sea.height);if(still)draw(9)};
+const M=[.7,.5],MT=[.7,.5];addEventListener('pointermove',e=>{MT[0]=e.clientX/innerWidth;MT[1]=e.clientY/innerHeight},{passive:true});
+function draw(t){if(c2)return draw2(t);const s=performance.now()/1000-t0,g=still?1:Math.min(1,s/SP),e=1-Math.pow(1-g,2);gl.uniform2f(U.R,sea.width,sea.height);gl.uniform2f(U.C,...centre);gl.uniform2f(U.F,...from);gl.uniform2f(U.M,...M);gl.uniform1f(U.t,t);gl.uniform1f(U.g,e*1.25);gl.uniform1f(U.y,scrollY/innerHeight*.22);['a0','a1','a2','a3'].forEach((k,i)=>gl.uniform3fv(U[k],A[i]));['b0','b1','b2','b3'].forEach((k,i)=>gl.uniform3fv(U[k],B[i]));gl.drawArrays(gl.TRIANGLES,0,3)}
+/* ---------- Scroll ---------- */
+const S=[...document.querySelectorAll('main section')],cl=x=>x<0?0:x>1?1:x,ez=t=>t*t*(3-2*t),seg=(p,a,b)=>ez(cl((p-a)/(b-a))),nav=[...document.querySelectorAll('header nav a')];
+const spot={top:$('stage'),layers:$('stack')};
+function place(){const mid=innerHeight*.5;let s=S[0];for(const x of S)if(x.getBoundingClientRect().top<=mid)s=x;const id=s.id||'menu';MENU.forEach(g=>g.b.setAttribute('aria-current',g.s===s));document.body.classList.toggle('past',scrollY>innerHeight*.5);
+ const e=O.open?(innerWidth>900||O.dataset.s!=='edit'?$('pk'):O):s.hot||spot[id]||s.querySelector('.dish img,.num,.map')||s,r=e.getBoundingClientRect();centre=[(r.left+r.width/2)/innerWidth,Math.min(1.1,Math.max(-.1,(r.top+r.height/2)/innerHeight))];
+ if(O.open)return;if(id!==sect||s.dataset.p){sect=id;pour(id==='top'?STAR[cur][0]:s.dataset.p);nav.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}
+ const L=$('layers').getBoundingClientRect(),p=cl(-L.top/(L.height-innerHeight));if(L.top<innerHeight&&L.bottom>0){const o=seg(p,.06,.46)*(1-seg(p,.8,.97));$('pin').classList.toggle('open',o>.72);const H=$('stack').offsetWidth;LY.forEach((l,i)=>l.style.transform=`translateY(${((2.5-i)*.165)*o*H}px) scale(${1-.17*o})`)}}
+addEventListener('scroll',()=>need=true,{passive:true});addEventListener('resize',()=>{size();need=true});
+let last=0,lite=0,slow=0;function frame(ms){const dt=Math.min(60,ms-last);last=ms;if(need){need=false;place()}
+ if(!still){M[0]+=(MT[0]-M[0])*dt*.004;M[1]+=(MT[1]-M[1])*dt*.004;kick*=Math.pow(.996,dt);if(scrollY<innerHeight)BITS.forEach((b,i)=>{const a=ms*.0006+i*1.7,x=(M[0]-.5)*b.z*1.6,y=(M[1]-.5)*b.z*1.3+Math.sin(a)*9,o=1+kick*.7;b.i.style.transform=`translate(${x+(b.z>0?-1:1)*kick*70}px,${y-kick*40}px) rotate(${b.r+Math.sin(a*.8)*7+kick*160}deg) scale(${o})`});
+  if(c2?ms-slow>45:(lite++%2===0||ms/1000-t0<2)){slow=ms;draw(ms/1000)}}requestAnimationFrame(frame)}
+try{lang=localStorage.yori||(/^es/i.test(navigator.language)?'es':'en')}catch(e){}
+dishes[0].b.setAttribute('aria-pressed',true);dishes.slice(1).forEach(d=>d.b.setAttribute('aria-pressed',false));words();setInterval(clock,60000);size();place();if(still)draw(9);requestAnimationFrame(frame);
+</script>
+</body>
+</html>
